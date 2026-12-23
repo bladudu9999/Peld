@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quà Giáng Sinh cho Peld 💌</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden;font-family:Georgia,"Times New Roman",serif;color:#fff;text-align:center;background:radial-gradient(ellipse at bottom,#3a1f4a,#0a0f1f 75%) fixed}
+.card{position:relative;z-index:1;width:100%;max-width:480px;padding:32px 24px;border-radius:22px;background:rgba(255,255,255,.07);border:2px solid #ff8fb3;box-shadow:0 0 40px rgba(255,120,170,.35)}
+.hide{display:none}
+.big{font-size:5rem;margin:0}
+h2{color:#ffd76a;font-size:1.3rem;line-height:1.5}
+#clock{font-size:2rem;font-weight:bold;color:#ff8fb3;font-variant-numeric:tabular-nums}
+input{width:100%;padding:12px;font:inherit;text-align:center;border-radius:99px;border:2px solid #ff8fb3}
+button{margin-top:14px;padding:10px 28px;font:inherit;color:#fff;background:#e0476c;border:0;border-radius:99px;cursor:pointer}
+#msg{font-size:1.25rem;font-weight:bold;min-height:1.6em;color:#ffd76a}
+#letter{text-align:left;line-height:1.75}
+#gift{color:#ff6fa5;font-weight:bold;text-decoration:none;text-shadow:0 0 8px #ff6fa5}
+.fx{position:fixed;z-index:5;pointer-events:none;font-size:2.4rem;animation:pop 1.6s both}
+.snow{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite}
+.shake{animation:shake .4s linear 6}
+.quake{animation:quake .25s linear 14}
+.collapse .card{animation:collapse 3.4s}
+body.warn::after,body.angry::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;animation:flash .8s 3}
+body.angry::after{animation-name:rage}
+#kiss{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:6;pointer-events:none;animation:kiss 3s ease-in forwards}
+#cracks{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+@keyframes pop{0%{transform:scale(0)}30%{transform:scale(1.5) rotate(15deg)}100%{transform:scale(1) translateY(-60px);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes shake{25%{transform:translate(-14px,4px) rotate(-1.5deg)}75%{transform:translate(14px,-4px) rotate(1.5deg)}}
+@keyframes quake{20%{transform:translate(-22px,14px) rotate(-3deg)}50%{transform:translate(18px,-18px) rotate(3deg)}80%{transform:translate(-12px,-8px)}}
+@keyframes collapse{35%{transform:rotate(9deg) translateY(30px)}65%{transform:rotate(-18deg) translateY(160px) scale(.85);filter:hue-rotate(120deg) blur(2px)}}
+@keyframes flash{0%,100%{background:rgba(255,0,0,.45)}50%{background:rgba(255,210,0,.4)}}
+@keyframes rage{0%,100%{background:rgba(255,40,40,.35)}50%{background:transparent}}
+@keyframes kiss{0%{transform:scale(0);opacity:0}30%{opacity:1}85%{transform:scale(4);opacity:1}100%{transform:scale(4.5);opacity:0}}
+html{background:#141034;overflow-x:hidden}
+body{background:none;min-height:100dvh;padding:calc(48px + env(safe-area-inset-top)) 14px calc(72px + env(safe-area-inset-bottom))}
+#sky,#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:-1;overflow:hidden;background:linear-gradient(135deg,#1b1450,#5a1f78,#a8326f,#145a78);background-size:300% 300%;animation:sky 12s ease infinite alternate}
+#sky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #ffe9a8;animation:glow 1.5s ease-in-out infinite alternate}
+#cv{z-index:3}
+.card{max-width:520px;border:4px solid transparent;background:linear-gradient(rgba(38,18,68,.86),rgba(38,18,68,.86)) padding-box,linear-gradient(90deg,#ff6fa5,#ffd76a,#6ee7b7,#60a5fa,#c084fc,#ff6fa5) 0 0/400px 100% border-box;animation:rainbow 5s linear infinite}
+section:not(.hide){animation:enter .7s cubic-bezier(.2,1.6,.4,1) both}
+#letter:not(.hide) p{animation:enter .8s both}
+#letter p:nth-of-type(2){animation-delay:.5s}
+#letter p:nth-of-type(3){animation-delay:1.1s}
+#letter p:nth-of-type(4){animation-delay:1.7s}
+#letter p:nth-of-type(5){animation-delay:2.3s}
+.title{margin:0;text-align:center;font-size:clamp(1.6rem,8vw,2.3rem);background:linear-gradient(90deg,#ff8fb3,#ffd76a,#6ee7b7,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+input{font-size:16px}
+button{min-height:44px;background:linear-gradient(90deg,#ff5f8f,#a855f7);animation:beat 1.4s infinite}
+button:hover{filter:brightness(1.15)}
+#hint{font-size:.85rem;color:#cdbdf5;margin-bottom:0}
+#lights{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-around;padding-top:env(safe-area-inset-top);border-top:2px solid #8a7fb5;pointer-events:none}
+#lights i{width:12px;height:18px;border-radius:40% 40% 50% 50%;background:currentColor;box-shadow:0 0 14px 4px currentColor;animation:glow .9s ease-in-out infinite alternate}
+#santa{position:fixed;top:26px;left:0;z-index:2;white-space:nowrap;font-size:1.8rem;pointer-events:none;animation:fly 16s linear infinite}
+#friends{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom);z-index:2;display:flex;justify-content:space-around;font-size:clamp(1.8rem,8vw,3rem);pointer-events:none}
+#friends span{animation:hop 1.1s ease-in-out infinite alternate}
+#music{position:fixed;right:10px;top:calc(34px + env(safe-area-inset-top));z-index:7;margin:0;width:46px;height:46px;padding:0;font-size:1.3rem}
+.spark{position:fixed;z-index:6;pointer-events:none;animation:spark .9s ease-out both}
+@keyframes sky{to{background-position:100% 100%}}
+@keyframes rainbow{to{background-position:0 0,400px 0}}
+@keyframes enter{from{opacity:0;transform:translateY(30px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes beat{15%{transform:scale(1.07)}30%{transform:scale(1)}}
+@keyframes glow{from{opacity:.3}to{opacity:1}}
+@keyframes hop{to{transform:translateY(-12px) rotate(9deg)}}
+@keyframes fly{from{transform:translateX(105vw)}to{transform:translateX(-260px)}}
+@keyframes spark{to{transform:translateY(-45px) scale(.3) rotate(90deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="lights"></div>
+<div id="santa">🦌🦌🦌🛷🎅✨</div>
+<canvas id="cv"></canvas>
+<div id="friends"><span>⛄</span><span>🎄</span><span>🐧</span><span>🧸</span><span>🎁</span><span>🦌</span></div>
+<button id="music" aria-label="Bật/tắt nhạc">🔇</button>
+<audio id="bgm" loop preload="auto"></audio>
+
+<main class="card">
+  <section id="lock">
+    <p class="big" id="icon">🔒</p>
+    <h2>Quà chưa đến giờ mở đâu nha~</h2>
+    <p id="clock"></p>
+    <p>Mở lúc 21:30 ngày 24/12/2026 (giờ Việt Nam)</p>
+  </section>
+
+  <section id="quiz" class="hide">
+    <p class="big">💌</p>
+    <p>Nhập mật khẩu để mở khoá</p>
+    <p id="hearts">💗🤍🤍</p>
+    <h2 id="question"></h2>
+    <input id="answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Nhập câu trả lời...">
+    <button id="send">Trả lời 💗</button>
+    <p id="msg"></p>
+  </section>
+
+  <section id="letter" class="hide">
+    <p class="big" style="text-align:center">🎄💖</p>
+    <h1 class="title">Merry Christmas</h1>
+    <p><b>Người gửi:</b> Renari<br><b>Người nhận:</b> Peld iu dau</p>
+    <p>Nói thật thì lúc Vanni nhắn cho Renari về người mà Renari sẽ tặng quà á, Renari khá là bất ngờ vì người đấy là Peld. Chachandayladinhmenhroinhi. Renari đã suy nghĩ khá nhiều về việc nên chuẩn bị gì cho Peld vì có vẻ Peld chỉ thích ErrorCore thôi. Ây dà, khó quá, Renari lại không biết vẽ, viết thì lại càng khó vì Renari không biết nhiều về Undertale lẫn các AU. Tch tch, Peld đáng ghét, yêu cầu gì mà khó quá. *Đánh*. Well, Renari ban đầu định thử học 1 khoá viết code cấp tốc (và yeah, mission failed). Bạn Renari thấy Renari khộ quá nên cook hộ con web này trong 1 buổi sáng. *Đánh Peld*. Hứ, Peld đáng ghét.</p>
+    <p>P/S: Cái thiệp này là nhờ AI code hộ *khụ khụ*</p>
+    <p style="text-align:center">À, cái này là quà giáng sinh của Peld nè, <a id="gift" target="_blank" rel="noopener">giáng sinh vui vẻ!</a></p>
+  </section>
+  <p id="hint">Chạm vào màn hình để bật nhạc 🎵</p>
+</main>
+
+<script>
+// ===== CHỈNH Ở ĐÂY =====
+const GIFT_LINK = "";      // dán link quà vào giữa hai dấu ngoặc kép
+const MUSIC_FILE = "nhac.mp3"; // tên file nhạc đặt cạnh index.html
+const TEST_MODE = false;   // đổi thành true để thử trước, nhớ đổi lại false
+// =======================
+
+const OPEN_AT = new Date("2026-12-24T21:30:00+07:00").getTime();
+const $ = id => document.getElementById(id);
+const rand = n => Math.random() * n;
+if (GIFT_LINK) $("gift").href = GIFT_LINK;
+
+const questions = [
+  "Bạn là ai?",
+  "Cái gì cơ? Đáp án sai!!!!!! Trả lời lại, bạn là ai!!?? Lói cho đúng!!",
+  "Bạn đã đoán ra ai là người tặng quà cho bạn chưa? Đoán xem ai nào~"
+];
+let step = 0, busy = false;
+
+
+function unlock() {
+  $("icon").textContent = "🔓";
+  $("clock").textContent = "Mở khoá rồi nè!";
+  setTimeout(() => {
+    $("lock").classList.add("hide");
+    $("quiz").classList.remove("hide");
+    $("question").textContent = questions[0];
+  }, 1800);
+}
+
+function tick() {
+  const left = Math.ceil((OPEN_AT - Date.now()) / 1000);
+  if (TEST_MODE || left <= 0) return unlock();
+  const two = n => String(n).padStart(2, "0");
+  $("clock").textContent =
+    `${Math.floor(left / 86400)} ngày ${two(Math.floor(left / 3600) % 24)}:${two(Math.floor(left / 60) % 60)}:${two(left % 60)}`;
+  setTimeout(tick, 500);
+}
+
+function burst(icons, count) {
+  for (let i = 0; i < count; i++) {
+    const e = document.createElement("span");
+    e.className = "fx";
+    e.textContent = icons[Math.floor(rand(icons.length))];
+    e.style.cssText = `left:${rand(90)}vw;top:${10 + rand(80)}vh;animation-delay:${rand(1.6)}s`;
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 3500);
+  }
+}
+
+function effect(classes, ms) {
+  busy = true;
+  document.body.classList.add(...classes);
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+  setTimeout(() => {
+    document.body.classList.remove(...classes);
+    $("cracks")?.remove();
+    busy = false;
+  }, ms);
+}
+
+function cracks() {
+  let lines = "";
+  for (let k = 0; k < 14; k++) {
+    let x = 50, y = 50, path = "M50 50";
+    const a = k / 14 * Math.PI * 2;
+    for (let j = 0; j < 7; j++) {
+      x += Math.cos(a) * 9 + rand(8) - 4;
+      y += Math.sin(a) * 9 + rand(8) - 4;
+      path += ` L${x} ${y}`;
+    }
+    lines += `<path d="${path}"/>`;
+  }
+  document.body.insertAdjacentHTML("beforeend",
+    `<svg id="cracks" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width=".5">${lines}</svg>`);
+}
+
+function next() {
+  step++;
+  burst(["✨", "💖", "🎉"], 18);
+  $("hearts").textContent = "💗".repeat(step + 1) + "🤍".repeat(2 - step);
+  $("msg").textContent = "";
+  $("answer").value = "";
+  $("question").textContent = questions[step];
+}
+
+function check() {
+  const a = $("answer").value.normalize("NFC").trim();
+  if (busy || !a) return;
+  $("answer").blur();
+  $("msg").textContent = "";
+
+  if (step === 0) {
+    if (a === "Peld") return next();
+    $("msg").textContent = "Á à, đi ga đi!!!! Ai cho xem mà xem!!!!!!!";
+    burst(["⚠️", "🚨", "❌", "⛔", "ERROR"], 35);
+    effect(["shake", "warn"], 2600);
+  } else if (step === 1) {
+    if (a === "ny Renari") return next();
+    $("msg").textContent = "Hứ đồ đáng ghét, trả lời lại đi!!";
+    burst(["💢", "😤", "😠", "👊", "🔥"], 35);
+    effect(["shake", "angry"], 2600);
+  } else if (a === "Renari") {
+    busy = true;
+    $("msg").textContent = "Hihi, đoán đúng òi, iu Peld.";
+    document.body.insertAdjacentHTML("beforeend", '<div id="kiss">💋</div>');
+    setTimeout(() => {
+      $("kiss").remove();
+      $("quiz").classList.add("hide");
+      $("letter").classList.remove("hide");
+      burst(["💖", "💕", "🎁"], 30);
+      scrollTo(0, 0);
+      party();
+    }, 3200);
+  } else if (a === "renari") {
+    $("msg").textContent = "Hứ, viết hoa tên người ta đi chứ";
+    burst(["💢", "😾", "😤"], 30);
+    effect(["shake", "angry"], 2600);
+  } else {
+    cracks();
+    burst(["💥", "💣", "⚠️", "🚨", "🧨"], 55);
+    effect(["quake", "warn", "collapse"], 3600);
+  }
+}
+
+$("send").onclick = check;
+$("answer").onkeydown = e => { if (e.key === "Enter") check(); };
+tick();
+
+// ===== Nhạc nền (trình duyệt chỉ cho phát sau khi người xem chạm/bấm) =====
+const bgm = $("bgm"), music = $("music");
+let wantMusic = true;
+bgm.src = MUSIC_FILE;
+const playMusic = () => { if (wantMusic) bgm.play().catch(() => {}); };
+["click", "touchend", "keydown"].forEach(ev =>
+  document.addEventListener(ev, e => { if (e.target !== music && bgm.paused) playMusic(); }));
+music.onclick = () => {
+  wantMusic = bgm.paused;
+  if (wantMusic) playMusic(); else bgm.pause();
+};
+bgm.onplay = () => { music.textContent = "🔊"; $("hint").classList.add("hide"); };
+bgm.onpause = () => { music.textContent = "🔇"; };
+
+// ===== Đèn dây, sao, bạn nhỏ =====
+const COLORS = ["#ff5f7e", "#ffd35c", "#5ee6a8", "#5cb8ff", "#c88bff"];
+function sprinkle(parent, count, style) {
+  for (let i = 0; i < count; i++) {
+    const e = document.createElement("i");
+    e.style.cssText = style(i);
+    $(parent).appendChild(e);
+  }
+}
+sprinkle("lights", 14, i => `color:${COLORS[i % 5]};animation-delay:-${(i % 3) * .3}s`);
+sprinkle("sky", 45, () => `left:${rand(100)}%;top:${rand(100)}%;animation-delay:-${rand(3)}s`);
+document.querySelectorAll("#friends span").forEach((e, i) => e.style.animationDelay = -i * .35 + "s");
+
+// ===== Tuyết rơi liên tục + pháo giấy =====
+const cv = $("cv"), ctx = cv.getContext("2d");
+let W, H, confetti = [], last = 0;
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * d; cv.height = H * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener("resize", resize);
+resize();
+const flakes = Array.from({ length: W < 600 ? 90 : 180 }, (_, i) => ({
+  x: rand(W), y: rand(H), r: 1.5 + rand(2.5), v: .5 + rand(1.2), p: rand(7),
+  c: ["#fff", "#fff", "#ffd6ea", "#d6ecff", "#fff2b8"][i % 5], star: i % 8 === 0
+}));
+function party() {
+  confetti = Array.from({ length: 180 }, () => ({
+    x: rand(W), y: -rand(H), v: 1.5 + rand(2.5), p: rand(7), c: COLORS[Math.floor(rand(5))]
+  }));
+}
+function frame(now) {
+  const dt = Math.min((now - last) / 16.7, 3);
+  last = now;
+  ctx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    f.y += f.v * dt; f.p += .02 * dt; f.x += Math.sin(f.p) * .6 * dt;
+    if (f.y > H + 12) { f.y = -12; f.x = rand(W); }
+    ctx.fillStyle = f.c;
+    if (f.star) { ctx.font = `${f.r * 6}px serif`; ctx.fillText("❄", f.x, f.y); }
+    else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
+  }
+  confetti = confetti.filter(c => c.y < H + 20);
+  for (const c of confetti) {
+    c.y += c.v * dt; c.p += .1 * dt;
+    ctx.fillStyle = c.c;
+    ctx.fillRect(c.x + Math.sin(c.p) * 20, c.y, 8, 2 + 8 * Math.abs(Math.cos(c.p)));
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ===== Vệt lấp lánh theo chuột / ngón tay =====
+const CUTE = ["💖", "✨", "⭐", "🌸", "🍬", "💕"];
+function spark(x, y) {
+  const e = document.createElement("span");
+  e.className = "spark";
+  e.textContent = CUTE[Math.floor(rand(CUTE.length))];
+  e.style.cssText = `left:${x - 10}px;top:${y - 10}px`;
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 900);
+}
+let lastSpark = 0;
+addEventListener("pointermove", e => {
+  if (e.timeStamp - lastSpark > 70) { lastSpark = e.timeStamp; spark(e.clientX, e.clientY); }
+});
+addEventListener("pointerdown", e => {
+  for (let i = 0; i < 6; i++) spark(e.clientX + rand(60) - 30, e.clientY + rand(60) - 30);
+});
+</script>
+</body>
+</html>
